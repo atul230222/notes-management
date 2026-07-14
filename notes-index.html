@@ -1,0 +1,122 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StellarLog | Smart Notes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="notes.css">
+</head>
+
+<body>
+
+    <div class="bg bg1"></div>
+    <div class="bg bg2"></div>
+
+    <div class="app">
+
+        <header class="header">
+            <div class="logo-box">
+                <div class="logo">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div>
+                    <h1>StellarLog</h1>
+                    <p>Write. Organize. Remember.</p>
+                </div>
+            </div>
+
+            <div class="header-badge">
+                <i class="fa-solid fa-star"></i>
+                Daily Workspace
+            </div>
+        </header>
+
+        <main class="container">
+
+            <section class="card">
+                <div class="title">
+                    <div class="title-left">
+                        <span class="dot"></span>
+                        <h2>Create Note</h2>
+                    </div>
+                </div>
+
+                <form id="noteForm">
+                    <div class="row">
+                        <div class="input-group">
+                            <label for="noteDate">Date</label>
+                            <input type="date" id="noteDate" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="noteTopic">Topic</label>
+                            <input type="text" id="noteTopic" placeholder="Enter topic..." required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="noteText">Description</label>
+                        <textarea id="noteText" rows="6" placeholder="Write your notes here..." required></textarea>
+                    </div>
+
+                    <button class="btn-primary" type="submit">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add Note</span>
+                    </button>
+                </form>
+            </section>
+
+            <section class="card">
+                
+                <div class="filter-area">
+                    <div class="input-group">
+                        <label for="filterDate">Filter By Date</label>
+                        <input type="date" id="filterDate">
+                    </div>
+                    
+                    <div class="filter-buttons">
+                        <button type="button" id="applyFilterBtn" class="btn-blue">
+                            <i class="fa-solid fa-filter"></i>
+                            Apply
+                        </button>
+                        <button type="button" id="clearFilter" class="btn-red">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="notes-header">
+                    <div class="notes-title">
+                        <span class="dot green"></span>
+                        <h2>My Notes</h2>
+                    </div>
+                    
+                    <button type="button" id="viewAllBtn" class="view-btn">
+                        <i class="fa-solid fa-layer-group"></i>
+                        View All
+                    </button>
+                </div>
+
+                <div id="notesContainer" class="notes-container">
+                    <div class="empty-msg">
+                        <i class="fa-regular fa-note-sticky"></i>
+                        <h3>No Notes Yet</h3>
+                        <p>Create your first note to get started.</p>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
